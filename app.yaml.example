@@ -1,0 +1,34 @@
+# Plantilla de despliegue. NO edites ni subas el archivo real: app.yaml esta en
+# .gitignore y los valores secretos se inyectan como variables de entorno en el
+# pipeline de despliegue (o desde un gestor de secretos).
+runtime: python311
+entrypoint: gunicorn app.server:app
+
+instance_class: F1
+
+env_variables:
+  # MongoDB
+  MONGO_DB: "mongodb+srv://<usuario>:<password>@<cluster>.mongodb.net/?retryWrites=true&w=majority&appName=<app>"
+  MONGO_CP_DB: "<base_de_datos>"
+  CP_STRAVA_COLLECTION: "strava"
+
+  # Otros
+  ENV: "prod"
+  DEBUG: "false"
+  DATA_DIR: "data"
+  SESSION_KEY: "<clave_de_sesion>"
+
+  # Usuarios
+  ADMINUSER: "<usuario_admin>"
+  PASSWORD: "<password>"
+
+  STRAVAUSER: "<usuario_strava>"
+  STRAVAPSS: "<password_strava>"
+
+  TESTUSER: "<usuario_prueba>"
+  TESTPSS: "<password_prueba>"
+
+automatic_scaling:
+  target_cpu_utilization: 0.65
+  min_instances: 1
+  max_instances: 2
